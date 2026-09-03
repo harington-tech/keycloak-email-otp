@@ -1,4 +1,17 @@
 <#import "template.ftl" as layout>
+<#--
+  HIA: declare where this screen sits in the HIA login journey, so a host theme that draws a
+  progress panel can place it.
+
+  GLOBALS, not macro parameters. This template renders under whatever login theme the realm uses,
+  and the stock Keycloak template declares no such parameter — FreeMarker rejects an unknown named
+  parameter, which would break the screen. A theme that does not read these globals is unaffected.
+
+  MAIL because this authenticator delivers by email by definition: the journey's first step (open
+  the app and scan) was never taken, so a host theme marks it skipped rather than done.
+-->
+<#global hiaJourneyStep = 2>
+<#global hiaJourneyMode = "MAIL">
 <@layout.registrationLayout displayInfo=true; section>
 	<#if section = "header">
 		${msg("emailTOTPFormTitle", realm.displayName)}
